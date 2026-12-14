@@ -1,0 +1,20 @@
+default_alias = "dev"                      # used when a tool call names no alias
+
+[tunnel]
+log_path = "log/tunnel.log"
+
+[mysql_gate]
+log_path = "log/mysql-gate.log"
+
+[alias.dev]
+credential_file = "~/.config/mysql/mysql.conf"  # file with the MySQL user and password
+mode = "read"                              # read: execute_query is refused
+
+[alias.dev.tunnel]
+ssh_host    = ""                           # loaded from .env
+ssh_user    = ""                           # loaded from .env
+key_dir     = "~/.ssh"
+identity    = "maverick.pem"               # private key: ~/.ssh/maverick.pem
+local_port  = 3306                         # local port
+remote_port = 3306                         # MySQL port on the server
+timeout     = "15s"
