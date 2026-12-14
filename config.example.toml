@@ -1,0 +1,29 @@
+# ~/.config/mysql-access/config.toml (chmod 600). Paths only, no passwords.
+# Environment variables, or a .env file next to this file, override these values.
+default_alias = "dev"
+# modules  = ["tunnel", "mysql-gate"]   # default: both
+# env_file = ".env"
+
+# Relative paths start at the folder of this file.
+[tunnel]
+log_path = "log/tunnel.log"
+[mysql_gate]
+log_path = "log/mysql-gate.log"
+
+[alias.dev]
+credential_file = "~/.config/mysql/mysql.conf"
+# credential_prefix = "mysql.dev"   # default: "mysql.<alias>"
+mode = "read"                       # read (default) | edit
+
+# Remove the whole tunnel section to connect to host:port directly.
+[alias.dev.tunnel]
+ssh_host   = ""                # set here or TUNNEL_DEV_SSH_HOST
+ssh_user   = ""                # empty: the ssh config decides
+# ssh_config = "~/.ssh/config"
+key_dir    = "~/.ssh"
+identity   = "maverick.pem"    # private key: ~/.ssh/maverick.pem
+local_port = 3306              # or "auto"
+remote_port = 3306
+# remote_host = "127.0.0.1"    # default: mysql.dev.host, then 127.0.0.1
+timeout    = "15s"
+# trust_external = false       # allow writes through a port opened by others

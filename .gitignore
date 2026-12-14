@@ -1,0 +1,8 @@
+/mysql-access
+/config.toml
+mysql.conf
+.DS_Store
+.codegraph/
+.env
+*.pem
+*.log

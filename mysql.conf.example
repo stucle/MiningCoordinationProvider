@@ -1,0 +1,9 @@
+# ~/.config/mysql/mysql.conf (chmod 600). Never commit the real file.
+# Empty values can be supplied as MYSQL_DEV_HOST, MYSQL_DEV_USER, ... instead.
+# With a tunnel, host/port are the MySQL address as seen from the far end.
+# Quote a value that contains " #" or starts with a quote.
+mysql.dev.host=
+mysql.dev.port=3306
+mysql.dev.user=
+mysql.dev.password=
+mysql.dev.database=
